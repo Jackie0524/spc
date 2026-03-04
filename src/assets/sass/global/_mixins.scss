@@ -1,0 +1,121 @@
+@use "./valiables" as v;
+
+//ブレークポイントの指定
+@mixin responsive($breakpoint) {
+    @if map-has-key(v.$breakpoints, $breakpoint) {
+        @media screen and #{inspect(map-get(v.$breakpoints, $breakpoint))} {
+            @content;
+        }
+    } @else {
+        @error "指定されたブレークポイントは定義されていません。"+"指定できるブレークポイントは次のとおりです。 -> #{map-keys($breakpoints)}";
+    }
+}
+
+//Font Awesomeを使用したアイコン出力
+@mixin icon($icon: "\f111", $color: inherit, $weight: 900, $family: "Font Awesome 6 Free") {
+    font-display: swap;
+    font-family: $family;
+    font-weight: $weight;
+    content: $icon;
+    color: $color;
+}
+
+//親要素に対して中央寄せ
+@mixin center($direction) {
+    position: absolute;
+
+    @if $direction ==xy {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    } @else if $direction ==x {
+        left: 50%;
+        transform: translateX(-50%);
+    } @else if $direction ==y {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+//いつも使ってるwrappernをmixinにしたやつ
+@mixin wrapper($display: block, $padding: 10px) {
+    display: $display;
+    max-width: v.$breakpoints-xl + px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: $padding;
+    padding-right: $padding;
+
+    @include responsive("xl") {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    @content;
+}
+
+@mixin bg($url: "../img/bg.jpg", $size: cover, $repeat: no-repeat, $position: center) {
+    background-image: url($url);
+    background-size: $size;
+    background-repeat: $repeat;
+    background-position: $position;
+}
+
+@mixin line_height($line-height: 1.5) {
+    line-height: $line-height;
+
+    &::before {
+        display: block;
+        width: 0;
+        height: 0;
+        margin-top: calc((1 - #{$line-height}) * 0.5em);
+        content: "";
+    }
+
+    &::after {
+        display: block;
+        width: 0;
+        height: 0;
+        margin-bottom: calc((1 - #{$line-height}) * 0.5em);
+        content: "";
+    }
+}
+
+@mixin grid($sp: 1, $pc: 1) {
+    display: grid;
+    grid-template-columns: repeat($sp, minmax(0, 1fr));
+
+    @include responsive("md") {
+        grid-template-columns: repeat($pc, minmax(0, 1fr));
+    }
+
+    @content;
+}
+
+@mixin fs($size: 16, $min: 14) {
+    $bp: #{v.$breakpoints-xl};
+    font-size: clamp($min * 1px, $size * 1.5 / $bp * 100 * 1vw, $size * 1px);
+
+    @include responsive("xl") {
+        font-size: #{$size}px;
+    }
+}
+
+@mixin hover($opacity: 0.8, $transition: 0.3) {
+    transition: $transition + s;
+
+    &:hover {
+        opacity: $opacity;
+    }
+}
+
+@mixin link($color: #bf0000) {
+    display: inline-flex;
+    gap: 5px;
+    line-height: 1;
+    color: $color;
+    font-weight: 700;
+    border-bottom: 1px solid $color;
+    padding-bottom: 1px;
+}

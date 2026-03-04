@@ -1,0 +1,26 @@
+$breakpoints-xs: 320;
+$breakpoints-sm: 576;
+$breakpoints-md: 768;
+$breakpoints-lg: 992;
+$breakpoints-xl: 1200; //wrapperサイズ
+$breakpoints-xxl: 1400;
+$breakpoints: (
+    "xs": (min-width: #{$breakpoints-xs}+ "px",
+    ),
+    "sm": (min-width: #{$breakpoints-sm}+ "px",
+    ),
+    "md": (min-width: #{$breakpoints-md}+ "px",
+    ),
+    "lg": (min-width: #{$breakpoints-lg}+ "px",
+    ),
+    "xl": (min-width: #{$breakpoints-xl}+ "px",
+    ),
+    "xxl": (min-width: #{$breakpoints-xxl}+ "px",
+    ),
+) !default;
+
+// google fonts
+$font-noto-sans: 'Noto Sans JP', sans-serif;
+$font-noto-serif: 'Noto Serif JP', serif;
+$font-zen: 'Zen Old Mincho', serif;
+$font-kaku: 'Zen Kaku Gothic New', sans-serif;

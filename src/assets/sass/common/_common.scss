@@ -1,0 +1,64 @@
+@use "./../global" as g;
+// @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+// @import url('https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap');
+// @import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&family=Zen+Antique&display=swap');
+@import url("https://use.fontawesome.com/releases/v6.4.2/css/all.css");
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;700&family=Zen+Old+Mincho&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+:root {
+    --color-text:#322C28;
+    --color-text-white:#ffffff;
+    --color-text-offwhite:#F9F5E9;
+    --color-text-orange:#E2421F;
+    --color-text-warm:#F4DDA5;
+    --color-text-blue:#07365B;
+    --color-text-lightblue:#E4F6FF;
+    --color-text-black:#000000;
+    --color-text-dark:#333333;
+
+    --color-bg:#322C28;
+    --color-bg-white:#fff;
+    --color-bg-offwhite:#F9F5E9;
+    --color-bg-orange:#E2421F;
+    --color-bg-warm:#F4DDA5;
+    --color-bg-blue:#07365B;
+    --color-bg-lightblue:#E4F6FF;
+    --color-bg-black:#000000;
+    --color-bg-dark:#333333;
+}
+html {
+    font-size: 62.5%;
+    height: 100%;
+}
+body {
+    position: relative;
+    background-color: var(--color-bg-offwhite);
+    color: var(--color-text);
+    font-family: g.$font-noto-sans;
+    font-weight: 400;
+    line-height: 1.5;
+    @include g.fs(16, 14);
+    word-break: break-all;
+    height: 100%;
+    // letter-spacing: 0.1em;
+}
+
+.overflow {
+    overflow-x: hidden;
+    &--top {
+        height: 100%;
+        overflow-x: hidden;
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.wrapper {
+    @include g.wrapper;
+}
+
+dt {
+    font-weight: initial;
+}

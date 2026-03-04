@@ -1,0 +1,25 @@
+@use "./../../global" as g;
+
+.text {
+    &-regular {
+        font-weight: 400;
+    }
+    &-medium {
+        font-weight: 500;
+    }
+    &-bold {
+        font-weight: 700;
+    }
+    &-red {
+        color: #ff0000;
+    }
+    &-center {
+        text-align: center;
+    }
+    &-link {
+        text-decoration: underline;
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}

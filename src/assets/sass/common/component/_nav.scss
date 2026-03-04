@@ -1,0 +1,58 @@
+@use "./../../global" as g;
+
+.nav {
+    &-pagination {
+        display: block;
+        width: 100%;
+        &__inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+        }
+        &__btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            width: 40px;
+            aspect-ratio: 1/1;
+            background-color: var(--color-bg-white);
+            color: var(--color-text-dark);
+            border: 1px solid var(--color-bg-dark);
+            border-radius: 999px;
+            transition: .3s;
+            &:hover {
+                color: var(--color-text-white);
+                background-color: var(--color-bg-dark);
+            }
+            &-first {
+                @extend .nav-pagination__btn;
+            }
+            &-next {
+                @extend .nav-pagination__btn;
+            }
+            &-prev {
+                @extend .nav-pagination__btn;
+            }
+            &-last {
+                @extend .nav-pagination__btn;
+            }
+            &-dot {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
+                width: 40px;
+                aspect-ratio: 1/1;
+            }
+            &-current {
+                @extend .nav-pagination__btn;
+                color: var(--color-text-white);
+                background-color: var(--color-bg-dark);
+            }
+        }
+    }
+}
