@@ -1,0 +1,11 @@
+@use "./../global" as g;
+
+.visa {
+    &-main {
+        position: relative;
+        padding: 0 0 100px;
+        @include g.responsive('md') {
+            padding: 0 0 200px;
+        }
+    }
+}

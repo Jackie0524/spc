@@ -1,1 +1,123 @@
 @use "./../global" as g;
+
+.top {
+    &-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        z-index: 11;
+        padding: 0 1.25%;
+        @include g.responsive('md') {
+            padding: 0 24px;
+        }
+        &__logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            aspect-ratio: 1/1;
+            background-color: var(--color-bg-dark);
+            @include g.responsive('md') {
+                width: 152px;
+                aspect-ratio: 152/134;
+            }
+            &-inner {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 100%;
+            }
+            img {
+                width: 80%;
+                @include g.responsive('md') {
+                    width: auto;
+                }
+            }
+            a {
+                @include g.hover();
+            }
+        }
+        &__btn {
+            display: block;
+            @include g.responsive('md') {
+                display: none;
+            }
+        }
+        .btn-menu {
+            &::before,&::after {
+                background-color: var(--color-bg-dark);
+            }
+            &__line {
+                background-color: var(--color-bg-dark);
+            }
+        }
+    }
+    &-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        align-content: center;
+        justify-content: center;
+        z-index: 10;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        @include g.fs(18,16);
+        font-family: g.$font-noto-serif;
+        font-weight: 700;
+        background: url('../images/top/bg-nav.jpg') left / cover no-repeat;
+        padding: 0 1.25%;
+        visibility: hidden;
+        opacity: 0;
+        transition: .3s;
+        @include g.responsive('md') {
+            display: block;
+            width: 35%;
+            align-items: flex-start;
+            align-content: flex-start;
+            padding: 180px 24px 0 24px;
+            visibility: visible;
+            opacity: 1;
+            @include g.responsive('lg') {
+                width: 360px;
+            }
+        }
+        &__inner {
+            display: grid;
+            gap: 30px;
+        }
+        a {
+            @include g.hover();
+        }
+        &[data-active='false'] {
+            visibility: hidden;
+            opacity: 0;
+        }
+        &[data-active='true'] {
+            visibility: visible;
+            opacity: 1;
+        }
+    }
+    &-hero {
+        display: block;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        object-fit: cover;
+        object-position: center center;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+}

@@ -1,4 +1,180 @@
 @use "./../../global" as g;
 .content {
-
+        &-01 {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            @include g.responsive("md") {
+                gap: 3.3%;
+            }
+            &__left {
+                width: 100%;
+                @include g.responsive("md") {
+                    width: 48.3%;
+                }
+            }
+            &__right {
+                width: 100%;
+                @include g.responsive("md") {
+                    width: 48.3%;
+                }
+            }
+            &__picture {
+                display: block;
+                overflow: hidden;
+                width: clamp(300px,100%,580px);
+                text-align: center;
+                margin-inline: auto;
+                border-radius: 50px;
+                @include g.responsive("md") {
+                    margin-inline: inherit;
+                }
+                img {
+                    width: 100%;
+                }
+            }
+            &__text {
+                font-family: g.$font-kaku;
+                line-height: 2.25;
+            }
+        }
+        &-02 {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+            @include g.responsive('lg') {
+                gap: 0;
+            }
+            &[data-content="reverse"] {
+                .lp-content02__left {
+                    padding:0 0 0 2.5%;
+                    @include g.responsive('lg') {
+                        padding: 0;
+                    }
+                }
+                .lp-content02__right {
+                    @include g.responsive('lg') {
+                        order: -1;
+                        transform: translateX(50%);
+                    }
+                }
+            }
+            &__left {
+                width: 100%;
+                padding:0 2.5% 0 0;
+                @include g.responsive('lg') {
+                    padding: 0;
+                    width: 66.1%;
+                }
+            }
+            &__right {
+                width: 100%;
+                @include g.responsive('lg') {
+                    width: 30.2%;
+                    transform: translateX(-50%);
+                }
+            }
+            &__text {
+                display: grid;
+                gap: 1em;
+                width: 85%;
+                margin-inline: auto;
+                box-shadow: 20px 10px 10px rgba(0, 0, 0, 0.3);
+                background-color: var(--color-bg-white);
+                padding: 40px 20px;
+                border-radius: 50px;
+                line-height: 2.25;
+                @include g.responsive('lg') {
+                    width: auto;
+                    margin-inline: 0;
+                    padding: 70px 20px;
+                }
+            }
+            a {
+                @include g.hover();
+            }
+        }
+        &-03 {
+            display: grid;
+            gap: 10px;
+            padding: 20px;
+            background-color: var(--color-bg-white);
+            @include g.responsive('md') {
+                gap: 20px;
+            }
+            &__media {
+                text-align: center;
+            }
+            &__picture {
+                display: block;
+                width: 100%;
+            }
+            &__meta {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 5px;
+                @include g.responsive('md') {
+                    gap: 10px;
+                }
+            }
+            &__time {
+                font-family: g.$font-kaku;
+            }
+            &__cat {
+                display: inline-flex;
+                align-items: center;
+                gap: .5em;
+                color: var(--color-bg-white);
+                background-color: var(--color-bg);
+                line-height: 1;
+                padding: 5px 10px;
+                @include g.responsive('md') {                 
+                    padding: 10px 20px;
+                }
+            }
+            &__title {
+                font-weight: 700;
+            }
+            a {
+                @include g.hover();
+            }
+        }
+        &-04 {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+            @include g.responsive("md") {
+                gap: 3.3%;
+            }
+            &[data-content="reverse"] {
+                .lp-content04__text {
+                    @include g.responsive("md") {
+                        order: -1;
+                    }    
+                }
+            }
+            &__picture {
+                width: 100%;
+                @include g.responsive("md") {
+                    width: 48.3%;
+                }
+            }
+            &__text {
+                width: 100%;
+                @include g.responsive("md") {
+                    width: 48.3%;
+                }
+            }
+            &__title {
+                @include g.fs(32,22);
+                font-weight: 700;
+                @include g.line_height;
+            }
+        }
 }

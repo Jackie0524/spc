@@ -1,5 +1,46 @@
 @use "./../../global" as g;
 
 .form {
-
+    &-input {
+        width: 100%;
+        background-color: var(--color-bg-white);
+        padding: .5em;
+        &--half {
+            @extend .form-input;
+            width: 50%;
+        }
+    }
+    &-flex {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        column-gap: 20px;
+        row-gap: 10px;
+        @include g.responsive("md") {
+            column-gap: 40px;
+            row-gap: 20px;
+        }
+    }
+    &-check {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    &-label {
+        font-weight: 700;
+        &--req {
+            @extend .form-label;
+            &::after {
+                content: '*';
+            }
+        }
+    }
+    &-textarea {
+        resize: none;
+        width: 100%;
+        aspect-ratio: 620/150;
+        background-color: var(--color-bg-white);
+        padding: .5em;
+    }
 }

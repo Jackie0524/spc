@@ -27,6 +27,7 @@ mix
         },
     })
     .copyDirectory("src/assets/images", "dist/images")
+    .copyDirectory("src/assets/pdf", "dist/pdf")
     .disableNotifications()
     .disableSuccessNotifications()
     .browserSync({

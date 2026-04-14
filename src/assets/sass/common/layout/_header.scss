@@ -1,5 +1,37 @@
 @use "./../../global/" as g;
 
 .header {
-
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: block;
+    width: 100%;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-white);
+    &-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 95%;
+        margin-inline: auto;
+        padding: 10px 0;
+        @include g.responsive('md') {
+            width: auto;
+            padding: 13px 30px;
+        }
+    }
+    &-logo {
+        width: 70px;
+        @include g.responsive('md') {
+            width: auto;
+        }
+        img {
+            width: 100%;
+        }
+        a {
+            @include g.hover();
+        }
+    }
 }
