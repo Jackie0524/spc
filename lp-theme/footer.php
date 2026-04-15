@@ -29,7 +29,6 @@
                             <li class="lp-fnav__item"><a href="<?php echo esc_url(home_url('/studyabroad')); ?>" class="lp-fnav__btn">自己評価報告（自己点検/自己評価表ページへ）</a></li>
                             <li class="lp-fnav__item"><a href="<?php echo esc_url(home_url('/jp-proficiency')); ?>" class="lp-fnav__btn">課程修了者の日本語能力習得状況等</a></li>
                             <li class="lp-fnav__item"><a href="<?php echo get_template_directory_uri(); ?>/pdf/regulations.pdf" class="lp-fnav__btn" target="_blank">学則（含む納付金返金規程）</a></li>
-                            <li class="lp-fnav__item"><a href="<?php echo get_template_directory_uri(); ?>/pdf/philosophy.pdf" class="lp-fnav__btn" target="_blank">プライバシーポリシー</a></li>
                         </ul>
                     </nav>
                 </div>

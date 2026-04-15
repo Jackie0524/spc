@@ -127,7 +127,7 @@
                 </div>
                 <div class="lp-content02__right">
                     <div class="lp-content02__text">
-                        <p>本コースは、学生ビザを取得して名古屋市に中長期滞在し、日本語を体系的に学ぶ外国人学生のためのプログラムです。初級から上級までレベル別のクラス編成で、進学・JLPT対策など幅広いニーズに対応。授業は週5日、経験豊富な講師が丁寧に指導します。名古屋は生活費が比較的安く、交通アクセスも良好で、学習環境として最適です。ビザ申請手続きや生活支援も充実しており、初めての留学でも安心して学べます。</p>
+                        <p>本コースは、学生ビザを取得して名古屋市に中長期滞在し、日本語を体系的に学ぶ外国人学生のためのプログラムです。レベル別のクラス編成で、進学・JLPT対策など幅広いニーズに対応。授業は週5日、経験豊富な講師が丁寧に指導します。名古屋は生活費が比較的安く、交通アクセスも良好で、学習環境として最適です。ビザ申請手続きや生活支援も充実しており、初めての留学でも安心して学べます。</p>
                         <p class="text-center"><img src="<?php echo get_template_directory_uri(); ?>/images/lp/img_08.svg" alt="学生ビザコース授業風景イラスト"></p>
                     </div>
                 </div>
@@ -148,7 +148,7 @@
                                 代表者：代表取締役 笠原 孝久<br>
                                 所在地：愛知県名古屋市中区松原 1-16-8<br>
                                 連絡先：052-265-6929<br>
-                                メールアドレス：ganbarou@spcgroup.me
+                                メールアドレス：hello2nagoya@spcgroup.me
                             </dd>
                         </div>
                         <div class="lp-list__summary-item">
@@ -173,8 +173,6 @@
                                 銀行口座開設<br>
                                 各種手続き（住民登録・市役所届出など）<br>
                                 健康診断<br>
-                                日本語講師作成・面接練習<br>
-                                英語講師としての教育実習手配<br>
                                 地元の人との交流イベント など
                             </dd>
                         </div>
@@ -188,7 +186,61 @@
                         </div>
                         <div class="lp-list__summary-item">
                             <dt class="lp-list__summary-term">長期休暇</dt>
-                            <dd class="lp-list__summary-desc">7/20～7/30</dd>
+                            <dd class="lp-list__summary-desc">
+                                <?php
+                                    $memo = get_option('custom_dashboard_memo', '');
+                                    if ($memo) :
+                                ?>
+                                    <div class="site-memo">
+                                        <?php echo wpautop(wp_kses_post($memo)); ?>
+                                    </div>
+                                <?php endif; ?>
+                            </dd>
+                        </div>
+                        <div class="lp-list__summary-item">
+                            <dt class="lp-list__summary-term">教職員数</dt>
+                            <dd class="lp-list__summary-desc">
+                                14名
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+                <div id="lp-list02" class="lp-list" itemscope itemtype="https://schema.org/EducationalOccupationalProgram">
+                    <meta itemprop="educationalProgramMode" content="onsite">
+                    <div class="lp-list__head">
+                        <h3 class="lp-list__head-title">科目名</h3>
+                        <h3 class="lp-list__head-title">内容</h3>
+                    </div>
+                    <dl class="lp-list__summary">
+                        <div class="lp-list__summary-item">
+                            <dt class="lp-list__summary-term">総合日本語</dt>
+                            <dd class="lp-list__summary-desc">
+                                「聞く」「話す（やりとり）」「話す（発表）」「読む」「書く」の5つの言語活動の力を伸ばし、単なる知識の習得にとどまらず、実際のコミュニケーション場面で自分自身の考えを伝え、「日本語で何ができるか」という実践的な遂行能力を養います。
+                            </dd>
+                        </div>
+                        <div class="lp-list__summary-item">
+                            <dt class="lp-list__summary-term">文字・語彙</dt>
+                            <dd class="lp-list__summary-desc">
+                                文脈の中で漢字を捉え、繰り返し学習することによりコミュニケーションに活かせる言語運用能力を養います。
+                            </dd>
+                        </div>
+                        <div class="lp-list__summary-item">
+                            <dt class="lp-list__summary-term">ストラテジー聴解</dt>
+                            <dd class="lp-list__summary-desc">
+                                必要な情報を得たり予測したりするための「聴解のコツ（戦略）」を身につけます。
+                            </dd>
+                        </div>
+                        <div class="lp-list__summary-item">
+                            <dt class="lp-list__summary-term">ストラテジー読解</dt>
+                            <dd class="lp-list__summary-desc">
+                                わからないことばを推測したり文章の構造を捉えたりする「読みのコツ（戦略）」を身につけます。
+                            </dd>
+                        </div>
+                        <div class="lp-list__summary-item">
+                            <dt class="lp-list__summary-term">総合学習</dt>
+                            <dd class="lp-list__summary-desc">
+                                具体的な課題（タスク）の遂行を通じて、実際の社会生活で必要とされる実践的なコミュニケーション能力を段階的に身につけます。
+                            </dd>
                         </div>
                     </dl>
                 </div>
@@ -220,10 +272,9 @@
                             </dd>
                         </div>
                         <div class="lp-list__summary-item">
-                            <dt class="lp-list__summary-term">募集人数</dt>
+                            <dt class="lp-list__summary-term">定員</dt>
                             <dd class="lp-list__summary-desc">
-                                1年6か月コース:20人<br>
-                                2年コース:40人
+                                117名
                             </dd>
                         </div>
                         <div class="lp-list__summary-item">
@@ -538,12 +589,12 @@
                                                 <span class="form-check__text">English</span>
                                             </label>
                                             <label class="form-check">
-                                                <input type="checkbox" name="form02[]" value="Chinese" class="form-check__icon">
-                                                <span class="form-check__text">Chinese</span>
+                                                <input type="checkbox" name="form02[]" value="Nepali" class="form-check__icon">
+                                                <span class="form-check__text">Nepali</span>
                                             </label>
                                             <label class="form-check">
-                                                <input type="checkbox" name="form02[]" value="Korean" class="form-check__icon">
-                                                <span class="form-check__text">Korean</span>
+                                                <input type="checkbox" name="form02[]" value="Bengali" class="form-check__icon">
+                                                <span class="form-check__text">Bengali</span>
                                             </label>
                                             <label class="form-check">
                                                 <input type="checkbox" name="form02[]" value="Portuguese" class="form-check__icon">
@@ -607,10 +658,6 @@
                                             <label class="form-check">
                                                 <input type="checkbox" name="form07[]" value="Long term course (student VISA)" class="form-check__icon">
                                                 <span class="form-check__text">Long term course (student VISA)</span>
-                                            </label>
-                                            <label class="form-check">
-                                                <input type="checkbox" name="form07[]" value="Short term course (Non student VISA)" class="form-check__icon">
-                                                <span class="form-check__text">Short term course (Non student VISA)</span>
                                             </label>
                                             <label class="form-check">
                                                 <input type="checkbox" name="form07[]" value="Other" class="form-check__icon">

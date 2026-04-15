@@ -121,3 +121,34 @@ SCF::add_options_page(
     'dashicons-format-image', // アイコン（dashicons名）
     41                        // メニューの表示位置（例：20は設定メニューの少し下）
 );
+
+add_action('wp_dashboard_setup', 'custom_memo_dashboard_widget');
+
+function custom_memo_dashboard_widget() {
+    wp_add_dashboard_widget(
+        'custom_memo_widget',
+        '休暇期間',
+        'custom_memo_widget_display'
+    );
+}
+function custom_memo_widget_display() {
+    if ( isset($_POST['custom_memo_nonce']) && wp_verify_nonce($_POST['custom_memo_nonce'], 'save_custom_memo')) {
+        update_option('custom_dashboard_memo', wp_kses_post($_POST['custom_dashboard_memo']));
+        echo '<p style="color:green;">保存しました。</p>';
+    }
+        $memo = get_option('custom_dashboard_memo', '');
+    ?>
+        <form method="post">
+            <?php wp_nonce_field('save_custom_memo', 'custom_memo_nonce'); ?>
+
+            <textarea
+                name="custom_dashboard_memo"
+                style="width:100%;aspect-ratio: 3 / 1;"
+            ><?php echo esc_textarea($memo); ?></textarea>
+
+            <p>
+                <input type="submit" class="button button-primary" value="保存">
+            </p>
+        </form>
+    <?php
+}
